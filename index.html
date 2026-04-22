@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Money Essentials — 讓你從看不懂財報到知道錢該怎麼放</title>
+  <meta name="description" content="專為美業工作者與投資新手設計的財務入門數位指南">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #1E3A5F;
+      --color-cta: #D4A017;
+      --color-text: #1A1A1A;
+      --color-bg: #FAFAF8;
+      --color-muted: #737373;
+      --color-border: #E2E0DC;
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-soft: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    h1, h2, h3 { font-family: var(--font-headline); font-weight: 700; line-height: 1.25; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
+    h2 { font-size: clamp(1.4rem, 3.5vw, 2.1rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+    p { margin: 0 0 1rem; }
+
+    .container-tight { max-width: 672px; margin: 0 auto; padding: 0 1.5rem; }
+    .container-wide  { max-width: 896px; margin: 0 auto; padding: 0 1.5rem; }
+
+    section { padding: 4rem 0; }
+    @media (min-width: 768px) { section { padding: 6rem 0; } }
+
+    /* ── Nav ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow var(--transition);
+    }
+    .site-nav.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .nav-inner {
+      max-width: 1024px; margin: 0 auto; padding: 0 1.5rem;
+      height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+    }
+    .nav-brand {
+      font-family: var(--font-headline); font-weight: 700; font-size: 1.05rem;
+      color: var(--color-primary); text-decoration: none; white-space: nowrap;
+    }
+    .nav-links {
+      display: flex; list-style: none; margin: 0; padding: 0; gap: 1.5rem;
+    }
+    .nav-links a {
+      color: var(--color-text); text-decoration: none; font-size: 0.875rem;
+      opacity: 0.7; transition: opacity var(--transition);
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      background: var(--color-cta); color: #fff;
+      padding: 0.45rem 1.15rem; border-radius: 6px;
+      font-weight: 600; font-size: 0.875rem;
+      text-decoration: none; white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+
+    /* ── CTA Button ── */
+    .cta-primary {
+      display: inline-block;
+      background: var(--color-cta); color: #fff;
+      padding: 1rem 2.25rem; border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+    .cta-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .cta-primary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 5rem 0 4rem;
+      background: linear-gradient(160deg, #EEF3F9 0%, var(--color-bg) 60%);
+      text-align: center;
+    }
+    @media (min-width: 768px) { #hero { padding: 8rem 0 6rem; } }
+    .hero-label {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px;
+      color: var(--color-cta); font-weight: 600; margin-bottom: 1.25rem;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem; color: var(--color-muted);
+      margin-top: 1.25rem; margin-bottom: 2rem;
+    }
+    .hero-note { font-size: 0.8rem; color: var(--color-muted); margin: 0.75rem 0 1.5rem; }
+
+    /* ── Countdown Big ── */
+    #countdown-big {
+      display: flex; gap: 12px; justify-content: center;
+      margin: 2rem 0 0; font-variant-numeric: tabular-nums;
+    }
+    #countdown-big .unit {
+      background: rgba(255,255,255,0.7); border: 1px solid var(--color-border);
+      padding: 12px 16px; border-radius: 8px;
+      min-width: 72px; text-align: center;
+    }
+    #countdown-big .num { font-size: 2rem; font-weight: 700; color: var(--color-primary); }
+    #countdown-big .label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-muted); }
+
+    /* ── Countdown Sticky ── */
+    #countdown-sticky {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--color-primary); color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      z-index: 50;
+      transform: translateY(100%);
+      transition: transform var(--transition);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+    #countdown-sticky.visible { transform: translateY(0); }
+    #countdown-sticky .cta-compact {
+      background: var(--color-cta); color: #fff;
+      padding: 0.45rem 1.15rem; border-radius: 6px;
+      font-weight: 600; text-decoration: none; white-space: nowrap;
+      transition: opacity var(--transition);
+    }
+    #countdown-sticky .cta-compact:hover { opacity: 0.9; }
+    @media (max-width: 640px) {
+      #countdown-sticky { padding: 0.5rem 1rem; font-size: 0.85rem; }
+      #countdown-sticky .cta-compact { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+    }
+
+    /* ── Hook ── */
+    #hook { background: #fff; }
+    .hook-item {
+      display: flex; gap: 1rem; padding: 1.1rem 0;
+      border-bottom: 1px solid var(--color-border); align-items: flex-start;
+    }
+    .hook-item:last-child { border-bottom: none; }
+    .hook-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.05rem; }
+    .hook-item p { margin: 0; font-size: 1.05rem; }
+    .hook-callout {
+      margin-top: 2rem; padding: 1.5rem;
+      background: #EEF3F9;
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 1.05rem; color: var(--color-primary); font-weight: 500;
+    }
+
+    /* ── About ── */
+    #about p { font-size: 1.05rem; }
+
+    /* ── Learn ── */
+    #learn { background: #fff; }
+    .learn-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 0.875rem 0; border-bottom: 1px solid var(--color-border);
+      font-size: 1.05rem;
+    }
+    .learn-item:last-child { border-bottom: none; }
+    .learn-check {
+      width: 24px; height: 24px; flex-shrink: 0;
+      background: var(--color-primary); color: #fff;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.75rem; margin-top: 0.15rem;
+    }
+
+    /* ── Audience ── */
+    .audience-card {
+      background: #fff; border-radius: 12px; padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .audience-item {
+      display: flex; gap: 0.75rem; padding: 0.45rem 0; align-items: flex-start;
+    }
+    .audience-mark { flex-shrink: 0; font-weight: 700; }
+
+    /* ── Info ── */
+    #info { background: #fff; }
+    .info-box {
+      background: var(--color-bg); border-radius: 12px; padding: 1.5rem;
+      border: 1px solid var(--color-border);
+    }
+    .info-item {
+      display: flex; gap: 1rem; padding: 0.875rem 0;
+      border-bottom: 1px solid var(--color-border); font-size: 1rem;
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-label { font-weight: 600; min-width: 160px; flex-shrink: 0; }
+
+    /* ── Pricing ── */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+      max-width: 580px; margin-left: auto; margin-right: auto;
+    }
+    .pricing-card {
+      background: #fff; border: 1px solid var(--color-border);
+      border-radius: 12px; padding: 2rem; box-shadow: var(--shadow-soft);
+      transition: all var(--transition); display: flex; flex-direction: column;
+    }
+    .pricing-card.highlighted {
+      border: 2px solid var(--color-cta); position: relative;
+    }
+    .pricing-badge {
+      display: inline-block; background: var(--color-cta); color: #fff;
+      font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.7rem;
+      border-radius: 20px; margin-bottom: 1rem; align-self: flex-start;
+    }
+    .pricing-spacer { height: 28px; }
+    .pricing-plan {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--color-muted); margin-bottom: 0.4rem;
+    }
+    .pricing-price {
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--color-primary); font-family: var(--font-headline);
+      margin-bottom: 0.3rem;
+    }
+    .pricing-note { font-size: 0.875rem; color: var(--color-muted); margin-bottom: 1.5rem; }
+    .pricing-cta-main {
+      display: block; text-align: center; background: var(--color-cta); color: #fff;
+      padding: 0.875rem 1.5rem; border-radius: 8px; font-weight: 700;
+      text-decoration: none; transition: all var(--transition); margin-top: auto;
+    }
+    .pricing-cta-main:hover { opacity: 0.9; transform: translateY(-1px); }
+    .pricing-cta-sec {
+      display: block; text-align: center; background: transparent;
+      color: var(--color-primary); border: 2px solid var(--color-primary);
+      padding: 0.875rem 1.5rem; border-radius: 8px; font-weight: 600;
+      text-decoration: none; transition: all var(--transition); margin-top: auto;
+    }
+    .pricing-cta-sec:hover { background: var(--color-primary); color: #fff; }
+
+    /* ── Final CTA ── */
+    #cta-final {
+      background: var(--color-primary); color: #fff;
+      text-align: center;
+    }
+    #cta-final h2 { color: #fff; }
+    #cta-final p { color: rgba(255,255,255,0.75); font-size: 1.05rem; margin-bottom: 2rem; }
+
+    /* ── Speaker ── */
+    #speaker { background: #fff; }
+    .speaker-card { display: flex; gap: 2rem; align-items: flex-start; }
+    @media (max-width: 640px) {
+      .speaker-card { flex-direction: column; align-items: center; text-align: center; }
+    }
+    .speaker-bio-item {
+      display: flex; gap: 0.75rem; padding: 0.4rem 0; align-items: flex-start;
+    }
+    .speaker-bio-mark { color: var(--color-cta); flex-shrink: 0; font-weight: 700; }
+
+    /* ── FAQ ── */
+    .faq-item { border-bottom: 1px solid var(--color-border); }
+    .faq-item summary {
+      cursor: pointer; font-weight: 600; padding: 1.1rem 0;
+      list-style: none; display: flex;
+      justify-content: space-between; align-items: center;
+      font-size: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; font-size: 1.4rem; color: var(--color-primary);
+      transition: transform var(--transition); flex-shrink: 0; margin-left: 1rem;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { padding: 0 0 1rem; color: var(--color-muted); margin: 0; }
+
+    /* ── Footer ── */
+    footer {
+      background: #111827; color: rgba(255,255,255,0.5);
+      text-align: center; padding: 2rem 1.5rem; font-size: 0.875rem;
+    }
+    footer p { margin: 0.25rem 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Smart Money</a>
+      <ul class="nav-links">
+        <li><a href="#about">指南介紹</a></li>
+        <li><a href="#learn">你會帶走</a></li>
+        <li><a href="#audience">適合誰</a></li>
+        <li><a href="#pricing">方案</a></li>
+        <li><a href="#speaker">憲叔叔</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="nav-cta" href="#">搶購</a>
+    </div>
+  </nav>
+
+  <a id="top"></a>
+
+  <!-- ── 1. Hero ── -->
+  <section id="hero">
+    <div class="container-tight">
+      <p class="hero-label">數位財務指南</p>
+      <h1>讓你從看不懂財報到知道錢該怎麼放，不用念商學院</h1>
+      <p class="hero-subtitle">專為美業工作者與投資新手設計的財務入門數位指南</p>
+
+      <div id="countdown-big" data-deadline="2026-05-31T23:59:00+08:00" data-onzero="hide">
+        <div class="unit"><div class="num" data-unit="days">00</div><div class="label">天</div></div>
+        <div class="unit"><div class="num" data-unit="hours">00</div><div class="label">時</div></div>
+        <div class="unit"><div class="num" data-unit="mins">00</div><div class="label">分</div></div>
+        <div class="unit"><div class="num" data-unit="secs">00</div><div class="label">秒</div></div>
+      </div>
+      <p class="hero-note">早鳥優惠倒數 — 5/31 23:59 截止</p>
+
+      <a class="cta-primary" href="#">立即搶早鳥價</a>
+    </div>
+  </section>
+
+  <!-- ── 2. Hook ── -->
+  <section id="hook">
+    <div class="container-tight">
+      <h2>你是不是也有這些困惑？</h2>
+      <div>
+        <div class="hook-item">
+          <span class="hook-icon">😰</span>
+          <p>每年報稅季就緊張，不知道美容院該申報什麼、扣什麼</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-icon">📉</span>
+          <p>想開始投資但看到K線圖就頭暈，怕買了就跌</p>
+        </div>
+        <div class="hook-item">
+          <span class="hook-icon">🤔</span>
+          <p>身邊朋友都在買股票、買基金，自己完全不知道從哪開始</p>
+        </div>
+      </div>
+      <div class="hook-callout">
+        你不是不聰明，是沒有人用你聽得懂的語言解釋過這些事。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. About ── -->
+  <section id="about">
+    <div class="container-tight">
+      <h2>這份指南是什麼？</h2>
+      <p>《Smart Money Essentials》是一份高密度、低廢話的財務入門數位包，專為沒時間念書、但又需要真正搞懂稅務與投資的人設計。</p>
+      <p>市面上的資源要麼太散、要麼太深。這份產品的差異是：針對美業稅務與投資新手兩個場景，給你最直接的判斷框架，讓你在關鍵時刻知道怎麼做決定。</p>
+      <p>內容已被超過 XX 位美業工作者與投資新手驗證可讀性，不需要任何財務背景就能看懂。</p>
+    </div>
+  </section>
+
+  <!-- ── 4. Learn ── -->
+  <section id="learn">
+    <div class="container-tight">
+      <h2>你會帶走什麼？</h2>
+      <div style="margin-top:1.5rem;">
+        <div class="learn-item"><div class="learn-check">✓</div><span>看懂美容院常見收入類型該如何申報，不再靠猜的</span></div>
+        <div class="learn-item"><div class="learn-check">✓</div><span>知道哪些開銷可以合法列為費用扣抵</span></div>
+        <div class="learn-item"><div class="learn-check">✓</div><span>分辨「高報酬」廣告的常見陷阱，保護自己不踩雷</span></div>
+        <div class="learn-item"><div class="learn-check">✓</div><span>用風險矩陣判斷任何一個投資機會是否適合自己</span></div>
+        <div class="learn-item"><div class="learn-check">✓</div><span>建立個人「財務健檢」習慣，每月 15 分鐘掌握金流</span></div>
+        <div class="learn-item"><div class="learn-check">✓</div><span>知道何時該找會計師、找理財規劃師，不花冤枉錢</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. Audience ── -->
+  <section id="audience">
+    <div class="container-tight">
+      <h2>這份指南適合你嗎？</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:1.5rem;">
+        <div class="audience-card" style="border-top:3px solid var(--color-primary);">
+          <h3 style="color:var(--color-primary);">✓ 適合你，如果…</h3>
+          <div class="audience-item">
+            <span class="audience-mark" style="color:var(--color-primary);">✓</span>
+            <span>每年報稅都靠感覺填、不確定有沒有漏報的美業工作者</span>
+          </div>
+          <div class="audience-item">
+            <span class="audience-mark" style="color:var(--color-primary);">✓</span>
+            <span>看到「定期定額」「ETF」「資產配置」這些詞就頭大的人</span>
+          </div>
+          <div class="audience-item">
+            <span class="audience-mark" style="color:var(--color-primary);">✓</span>
+            <span>想用最短時間建立財務判斷力、不想念教科書的人</span>
+          </div>
+        </div>
+        <div class="audience-card" style="border-top:3px solid var(--color-border);">
+          <h3 style="color:var(--color-muted);">✗ 不適合你，如果…</h3>
+          <div class="audience-item">
+            <span class="audience-mark" style="color:var(--color-muted);">✗</span>
+            <span style="color:var(--color-muted);">期待具體股票、基金選股建議的人</span>
+          </div>
+          <div class="audience-item">
+            <span class="audience-mark" style="color:var(--color-muted);">✗</span>
+            <span style="color:var(--color-muted);">已接受過系統性財務規劃訓練的人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 7. Info ── -->
+  <section id="info">
+    <div class="container-tight">
+      <h2>產品規格</h2>
+      <div class="info-box" style="margin-top:1.5rem;">
+        <div class="info-item"><span class="info-label">📦 格式</span><span>PDF 電子指南 + 附件工作表（Excel / Google Sheets）</span></div>
+        <div class="info-item"><span class="info-label">📄 內容</span><span>約 60–80 頁主指南 + 3 張配套工作表</span></div>
+        <div class="info-item"><span class="info-label">🔄 購買方式</span><span>單次購買，內容版本固定</span></div>
+        <div class="info-item"><span class="info-label">🌐 語言</span><span>繁體中文</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8. Pricing ── -->
+  <section id="pricing">
+    <div class="container-wide">
+      <h2 style="text-align:center;">選擇你的方案</h2>
+      <div class="pricing-wrap">
+        <div class="pricing-card highlighted">
+          <span class="pricing-badge">限時早鳥</span>
+          <div class="pricing-plan">早鳥價</div>
+          <div class="pricing-price">NT$690</div>
+          <div class="pricing-note">優惠至 2026/05/31 23:59</div>
+          <a class="pricing-cta-main" href="#">立即搶早鳥價</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-spacer"></div>
+          <div class="pricing-plan">原價</div>
+          <div class="pricing-price">NT$990</div>
+          <div class="pricing-note">&nbsp;</div>
+          <a class="pricing-cta-sec" href="#">標準購買</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 9. Final CTA ── -->
+  <section id="cta-final">
+    <div class="container-tight">
+      <h2>準備好了嗎？</h2>
+      <p>早鳥優惠 5/31 23:59 截止，超過就是原價 NT$990<br>現在入手，省下 300 塊，更省下還在摸索的時間。</p>
+      <a class="cta-primary" href="#" style="font-size:1.05rem; padding:1.1rem 2.5rem;">立即搶早鳥價</a>
+    </div>
+  </section>
+
+  <!-- ── 10. Speaker ── -->
+  <section id="speaker">
+    <div class="container-tight">
+      <h2>關於憲叔叔</h2>
+      <div class="speaker-card" style="margin-top:1.5rem;">
+        <div>
+          <h3>憲叔叔（u.tsung）</h3>
+          <div class="speaker-bio-item">
+            <span class="speaker-bio-mark">▸</span>
+            <span>財務教育工作者，專注服務美業與自由工作者族群</span>
+          </div>
+          <div class="speaker-bio-item">
+            <span class="speaker-bio-mark">▸</span>
+            <span>本身是美業工作者，走過從完全不懂稅務到自行申報的完整過程</span>
+          </div>
+          <div class="speaker-bio-item">
+            <span class="speaker-bio-mark">▸</span>
+            <span>投資小白出身，花了 10 年建立出適合自雇者的風險管理系統</span>
+          </div>
+          <div class="speaker-bio-item">
+            <span class="speaker-bio-mark">▸</span>
+            <span>相信每個人都值得擁有基本的財務判斷力，不必仰賴別人替你做決定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 11. FAQ ── -->
+  <section id="faq" style="background:#fff;">
+    <div class="container-tight">
+      <h2>常見問題</h2>
+      <div style="margin-top:1.5rem;">
+        <details class="faq-item">
+          <summary>我完全沒有財務或會計背景，真的看得懂嗎？</summary>
+          <p>可以。這份指南刻意避開專業術語，每個概念都用日常情境解釋，從零開始也能讀懂。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我不是美業，只是想學投資，也適合嗎？</summary>
+          <p>適合。投資與風險管理的部分是獨立章節，不需要美業背景也能直接使用。</p>
+        </details>
+        <details class="faq-item">
+          <summary>網路上有很多免費的財務文章，這跟那些有什麼不同？</summary>
+          <p>免費資源通常散、不成系統。這份指南針對美業稅務與投資新手兩個場景，給你可以直接套用的判斷框架。</p>
+        </details>
+        <details class="faq-item">
+          <summary>這份指南能幫我實際省稅或賺錢嗎？</summary>
+          <p>這是知識工具，幫你建立判斷力，不是財務顧問服務。學完後你會知道哪些情況值得找專業人士，避免花冤枉錢。</p>
+        </details>
+        <details class="faq-item">
+          <summary>內容是針對台灣的稅務規定嗎？</summary>
+          <p>是的，稅務部分完全以台灣現行規定為基礎，不是翻譯自國外版本。</p>
+        </details>
+        <details class="faq-item">
+          <summary>工作表要用什麼軟體開啟？</summary>
+          <p>Excel 或 Google Sheets 都可以，不需要付費軟體。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我現在買了，之後可以重複下載嗎？</summary>
+          <p>可以，購買後的下載連結有效期 90 天，建議購買後盡快存到本機。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>© 2026 Smart Money Essentials &nbsp;·&nbsp; 憲叔叔 &nbsp;·&nbsp; IG @u.tsung</p>
+    <p style="margin-top:0.5rem;">購買問題請聯絡 IG @u.tsung</p>
+  </footer>
+
+  <!-- ── Countdown Sticky ── -->
+  <div id="countdown-sticky" data-deadline="2026-05-31T23:59:00+08:00" data-onzero="hide">
+    <span>🔥 早鳥倒數 <strong class="time"></strong></span>
+    <a class="cta-compact" href="#">立即搶早鳥價 →</a>
+  </div>
+
+  <!-- Nav scroll -->
+  <script>
+    var nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+
+  <!-- Countdown -->
+  <script>
+(function () {
+  'use strict';
+  var bigEl    = document.getElementById('countdown-big');
+  var stickyEl = document.getElementById('countdown-sticky');
+  var heroEl   = document.getElementById('hero');
+  if (!bigEl && !stickyEl) return;
+  var deadlineStr = (bigEl || stickyEl).getAttribute('data-deadline');
+  var onZero      = (bigEl || stickyEl).getAttribute('data-onzero') || 'ended-state';
+  var deadline    = new Date(deadlineStr).getTime();
+  if (isNaN(deadline)) { console.warn('[countdown] invalid deadline:', deadlineStr); return; }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var now  = Date.now();
+    var diff = deadline - now;
+    if (diff <= 0) { handleZero(); return false; }
+    var days  = Math.floor(diff / 86400000);
+    var hours = Math.floor((diff % 86400000) / 3600000);
+    var mins  = Math.floor((diff % 3600000)  / 60000);
+    var secs  = Math.floor((diff % 60000)    / 1000);
+    if (bigEl) {
+      var units = { days: days, hours: hours, mins: mins, secs: secs };
+      bigEl.querySelectorAll('[data-unit]').forEach(function (el) {
+        el.textContent = pad(units[el.dataset.unit] || 0);
+      });
+    }
+    if (stickyEl) {
+      var timeEl = stickyEl.querySelector('.time');
+      if (timeEl) timeEl.textContent = days + '天 ' + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+    }
+    return true;
+  }
+  function handleZero() {
+    if (onZero === 'hide') {
+      if (bigEl)    bigEl.remove();
+      if (stickyEl) stickyEl.remove();
+    } else {
+      var msg = '<div style="text-align:center;opacity:0.6;padding:1rem;">本次優惠已結束</div>';
+      if (bigEl) bigEl.innerHTML = msg;
+      if (stickyEl) {
+        stickyEl.innerHTML = '<span style="width:100%;text-align:center;">本次優惠已結束</span>';
+        stickyEl.classList.add('visible');
+      }
+    }
+  }
+  if (heroEl && stickyEl) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        stickyEl.classList.toggle('visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    observer.observe(heroEl);
+  }
+  if (tick()) {
+    var interval = setInterval(function () {
+      if (!tick()) clearInterval(interval);
+    }, 1000);
+  }
+})();
+  </script>
+
+</body>
+</html>
